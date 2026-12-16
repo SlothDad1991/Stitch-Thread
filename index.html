@@ -53,13 +53,13 @@ main{display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start;pad
 .dt small{display:block;color:var(--mute);font-size:12px}
 .dt strong{font-size:30px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
 .grid{padding:6px 16px 14px;overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:430px}
+table{width:100%;border-collapse:collapse;min-width:500px}
 th{font-size:12px;color:var(--mute);font-weight:600;text-align:right;padding:8px 6px}
 th:first-child,td:first-child{text-align:left}
 td{padding:4px 6px;border-top:1px solid var(--line)}
-td.lbl{font-weight:500;width:34%}
+td.lbl{font-weight:500;width:26%}
 td.lbl span{display:block;font-size:11px;color:var(--mute);font-weight:400}
-td input{width:100%;max-width:92px;margin-left:auto;display:block;text-align:right;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:7px 8px;font-variant-numeric:tabular-nums}
+td input{width:100%;max-width:80px;margin-left:auto;display:block;text-align:right;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:7px 8px;font-variant-numeric:tabular-nums}
 td input:focus{border-color:var(--con);outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--con) 30%,transparent)}
 .grip{border:0;background:none;cursor:grab;color:var(--mute);padding:4px 6px;border-radius:6px;touch-action:none;display:inline-flex}
 .grip:hover{color:var(--ink);background:var(--card)}
@@ -70,12 +70,22 @@ body.dragging-body{user-select:none;-webkit-user-select:none;cursor:grabbing}
 td.lbl .cp{display:block;margin-top:3px;background:none;border:1px solid var(--line);border-radius:5px;padding:1px 8px;font-size:11px;color:var(--mute);cursor:pointer}
 td.lbl .cp:hover{border-color:var(--con);color:var(--con)}
 td.tot{text-align:right;font-weight:600;font-variant-numeric:tabular-nums;width:90px;padding-right:8px}
-tr.ot td.lbl{color:#b45309}
-@media (prefers-color-scheme:dark){tr.ot td.lbl{color:#f0a64a}}
 .df{display:flex;gap:8px;justify-content:space-between;padding:0 16px 14px;flex-wrap:wrap}
 .link{background:none;border:0;color:var(--mute);cursor:pointer;font-size:13px;padding:4px 2px;text-decoration:underline}
 .link:hover{color:var(--ink)}
 .link.del:hover{color:#d33}
+.vehs{padding:0 16px 12px}
+.vh{display:grid;grid-template-columns:minmax(0,1fr) 72px 92px 64px 28px;gap:8px;font-size:12px;color:var(--mute);font-weight:600;padding:4px 0 8px}
+.vh span:nth-child(n+2){text-align:right}
+.vh span:nth-child(2),.vh span:nth-child(3){padding-right:8px}
+.vl{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.vr{display:grid;grid-template-columns:minmax(0,1fr) 72px 92px 64px 28px;gap:8px;align-items:center;padding:4px 0;border-top:1px solid var(--line)}
+.vr select{width:100%;max-width:220px;border:1px solid var(--line);background:var(--card);border-radius:6px;padding:6px 8px}
+.vr input{width:100%;text-align:right;background:var(--field);border:1px solid var(--line);border-radius:6px;padding:7px 8px;font-variant-numeric:tabular-nums}
+.vr input:focus{border-color:var(--con);outline:none;box-shadow:0 0 0 2px color-mix(in srgb,var(--con) 30%,transparent)}
+.vrm{border:0;background:none;color:var(--mute);cursor:pointer;font-size:18px;line-height:1;padding:4px;border-radius:6px}
+.vrm:hover{color:#d33}
+.vadd{padding:5px 12px;font-size:13px}
 .add{border:2px dashed var(--line);background:transparent;border-radius:12px;padding:16px;cursor:pointer;font-weight:600;color:var(--mute);width:100%}
 .add:hover{border-color:var(--mute);color:var(--ink)}
 aside{background:var(--panel);color:var(--panel-ink);border-radius:14px;padding:20px}
@@ -88,6 +98,8 @@ aside{background:var(--panel);color:var(--panel-ink);border-radius:14px;padding:
 .info textarea{min-height:100px;resize:vertical;line-height:1.45;overflow:hidden;margin-top:6px}
 .info input,.info textarea{font:inherit;width:100%;background:#0e151d;border:1px solid #2b3744;color:#fff;border-radius:8px;padding:8px 10px;color-scheme:dark}
 .info input:focus,.info textarea:focus{border-color:var(--accent);outline:none}
+.vtot{margin-top:16px}
+.dt .crew{margin-top:4px;font-variant-numeric:tabular-nums;white-space:nowrap}
 aside h2{margin:0 0 14px;font-size:15px;font-weight:500;color:#aab7c4}
 .row{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0;border-bottom:1px solid #2b3744;font-variant-numeric:tabular-nums}
 .row span{color:#c4cfda;font-size:14px}
@@ -98,7 +110,7 @@ aside h2{margin:0 0 14px;font-size:15px;font-weight:500;color:#aab7c4}
 .note{font-size:12px;color:#8393a4;margin:12px 0 0}
 .leg{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;font-size:12px;color:#aab7c4}
 .leg i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
-.tprint,.pdfdata{display:none}
+.tprint,.pdfdata,.ptxt{display:none}
 .dirty{color:#ff9a5c;font-size:13px;font-weight:600;align-self:center;margin-right:4px}
 .btn.danger{background:#d33;border-color:#d33;color:#fff;font-weight:600}
 dialog{border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);padding:22px;width:min(360px,90vw)}
@@ -107,12 +119,19 @@ dialog p{margin:0 0 18px;font-size:15px}
 .dbtn{display:flex;gap:8px;justify-content:flex-end}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:#16202b;color:#fff;padding:10px 16px;border-radius:8px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;border:1px solid #3a4756}
 .toast.on{opacity:1}
+@media (max-width:560px){
+  .vh,.vr{grid-template-columns:1fr 1fr 64px 28px}
+  .vh span:first-child{display:none}
+  .vr select{grid-column:1/-1;max-width:none}
+}
 @media (max-width:860px){
   main{grid-template-columns:1fr}
   .side{position:static;order:-1}
 }
 @media print{
-  .grip{display:none}
+  .grip,.vrm,.crew,#crewTot{display:none!important}
+  .vh,.vr{grid-template-columns:minmax(0,1fr) 72px 92px 64px}
+  .vh span:last-child{display:none}
   .top input{display:none}
   .tprint{display:block;font-size:22px;font-weight:600;color:#000;overflow-wrap:anywhere}
   .dl{width:280px}
@@ -131,7 +150,13 @@ dialog p{margin:0 0 18px;font-size:15px}
   .info input,.info textarea{background:#fff;border:0;padding-left:0}
   .info .link{display:none}
   aside *{color:#000!important}
-  .day{break-inside:avoid}
+  .day,aside,.info{break-inside:avoid}
+  .dh textarea,#notes{display:none}
+  .ptxt{display:block;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+  .dh .ptxt{font-weight:600;font-size:15px;padding:6px 8px}
+  #notesPrint{margin-top:6px;padding:8px 0}
+  /* No dropdown arrows on printouts; the boxes stay */
+  select{-webkit-appearance:none;appearance:none;padding-right:8px}
 }
 </style>
 </head>
@@ -169,6 +194,16 @@ dialog p{margin:0 0 18px;font-size:15px}
     <p class="note">Work hrs = prep and work hours total<br>Stand down hrs = stand down and sleeper total</p>
     <div class="leg"><span><i style="background:#f5c400"></i>Outage day</span><span><i style="background:#8a96a3"></i>Non outage</span><span><i style="background:#1f8fd1"></i>Contractor work</span></div>
   </aside>
+  <aside class="vtot" id="crewTot" aria-label="Crew breakdown">
+    <h2>Crew breakdown</h2>
+    <div class="row"><span>TSW hrs</span><b id="cTSW">0</b></div>
+    <div class="row"><span>GSW hrs</span><b id="cGSW">0</b></div>
+    <p class="note">For reference only. Not added to the job totals and not printed.</p>
+  </aside>
+  <aside class="vtot" id="vTot" aria-label="Vehicle hours" hidden>
+    <h2>Vehicle hours</h2>
+    <div id="vRows"></div>
+  </aside>
   <section class="info" aria-label="Prepared by">
     <div class="ih"><h2>Prepared by</h2><button class="link" id="infoClear">Clear all</button></div>
     <label for="iname">Name</label>
@@ -179,6 +214,7 @@ dialog p{margin:0 0 18px;font-size:15px}
   <section class="info" aria-label="Notes">
     <div class="ih"><h2>Notes</h2></div>
     <textarea id="notes" rows="4" maxlength="5000" placeholder="Add any notes for this job"></textarea>
+    <div class="ptxt" id="notesPrint"></div>
   </section>
   </div>
 </main>
@@ -198,12 +234,16 @@ const ROWS=[
 const TYPES={outage:'Outage day',non:'Non outage',con:'Contractor work'};
 const MODES={prep:{l:'Prep',rows:['prep']},day:{l:'Day work',rows:['day']},night:{l:'Night work',rows:['stand','day','sleep']}};
 const vis=d=>(MODES[d.mode]||MODES.day).rows.map(k=>ROWS.find(r=>r.k===k));
+const VEHICLES=['EWP','Tipper','Crane','Light Vehicle','Light Trailer','Heavy Trailer','Techmark'];
+const NOTYPE='No type selected';
+const vehType=t=>{t=String(t||'').slice(0,40);return t==='4X4'?'Light Vehicle':t};
 const KEY='fshb.v1';
 let uid=1, S={title:'',days:[]};
 
-const blank=()=>({id:uid++,type:'outage',label:'',mode:'day',desc:'',rows:{prep:['','',''],stand:['','',''],day:['','',''],sleep:['','','']}});
+const blank=()=>({id:uid++,type:'outage',label:'',mode:'day',desc:'',rows:{prep:['','','',''],stand:['','','',''],day:['','','',''],sleep:['','','','']},vehicles:[]});
 const n=v=>{const x=parseFloat(v);return isFinite(x)&&x>0?x:0};
-const rt=r=>(n(r[0])+n(r[1]))*n(r[2]);
+const rt=r=>n(r[0])*n(r[2])+n(r[1])*n(r[3]);
+const vrt=v=>n(v.qty)*n(v.hrs);
 const f=v=>{const r=Math.round(v*100)/100;return r.toLocaleString('en-AU',{maximumFractionDigits:2})};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 
@@ -212,7 +252,9 @@ function fromData(d){
   const days=d.days.map(x=>{const b=blank();b.type=TYPES[x.type]?x.type:'outage';b.desc=String(x.desc||'');b.label=String(x.label||'');
     const rv=k=>x.rows&&x.rows[k]&&x.rows[k].some(v=>n(v)>0);
     b.mode=MODES[x.mode]?x.mode:(rv('stand')||rv('sleep')?'night':(rv('prep')&&!rv('day')?'prep':'day'));
-    ROWS.forEach(r=>{const v=(x.rows&&x.rows[r.k])||[];b.rows[r.k]=[0,1,2].map(i=>v[i]==null?'':String(v[i]))});return b});
+    ROWS.forEach(r=>{const v=(x.rows&&x.rows[r.k])||[];b.rows[r.k]=[0,1,2,3].map(i=>v[i]==null?'':String(v[i]));
+      if(v.length<4&&n(v[1])>0)b.rows[r.k][3]=b.rows[r.k][2]});
+    b.vehicles=(Array.isArray(x.vehicles)?x.vehicles:[]).map(v=>({type:vehType(v&&v.type),qty:v&&v.qty!=null?String(v.qty):'1',hrs:v&&v.hrs!=null?String(v.hrs):''}));return b});
   return {title:String(d.title||''),notes:String(d.notes||'').slice(0,5000),days};
 }
 const todayStr=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
@@ -233,9 +275,19 @@ function save(){setDirty(true);if(EMB)return;try{localStorage.setItem(KEY,JSON.s
 
 function rowHtml(d,r){
   const v=d.rows[r.k];
-  return `<tr><td class="lbl">${r.l}${r.g==='stand'?`<button class="cp" data-copy="${d.id}" data-key="${r.k}" title="Copy the Work hours row's TSW, GSW and hours">Copy work hrs</button>`:''}</td>`+
-    [0,1,2].map(i=>`<td><input type="number" inputmode="decimal" enterkeyhint="next" min="0" step="any" aria-label="${r.l} ${['TSW','GSW','hours'][i]}" data-d="${d.id}" data-k="${r.k}" data-i="${i}" value="${esc(v[i])}"></td>`).join('')+
+  return `<tr><td class="lbl">${r.l}${r.g==='stand'?`<button class="cp" data-copy="${d.id}" data-key="${r.k}" title="Copy the Work hours row's TSW, GSW and their hours">Copy work hrs</button>`:''}</td>`+
+    [0,2,1,3].map(i=>`<td><input type="number" inputmode="decimal" enterkeyhint="next" min="0" step="any" aria-label="${r.l} ${['TSW','GSW','TSW hours','GSW hours'][i]}" data-d="${d.id}" data-k="${r.k}" data-i="${i}" value="${esc(v[i])}"></td>`).join('')+
     `<td class="tot" data-t="${d.id}-${r.k}">0</td></tr>`;
+}
+function vehHtml(d){
+  if(d.type==='con'||!d.vehicles.length)return '';
+  return `<div class="vehs"><div class="vh"><span>Vehicle</span><span>No.</span><span>Hrs</span><span>Total</span><span></span></div>`+d.vehicles.map((v,i)=>{
+    const opts=['',...VEHICLES,...(!v.type||VEHICLES.includes(v.type)?[]:[v.type])];
+    return `<div class="vr"><select data-vt="${d.id}" data-vi="${i}" aria-label="Vehicle type">${opts.map(o=>`<option value="${esc(o)}" ${o===v.type?'selected':''}>${esc(o||'Select vehicle')}</option>`).join('')}</select>`+
+      `<input type="number" inputmode="numeric" enterkeyhint="next" min="0" step="1" aria-label="Number of ${esc(v.type||'vehicles')}" data-vq="${d.id}" data-vi="${i}" value="${esc(v.qty)}">`+
+      `<input type="number" inputmode="decimal" enterkeyhint="next" min="0" step="any" aria-label="${esc(v.type||'Vehicle')} hours" data-vh="${d.id}" data-vi="${i}" value="${esc(v.hrs)}">`+
+      `<div class="vl" data-vl="${d.id}-${i}">0</div>`+
+      `<button class="vrm" data-vrm="${d.id}" data-vi="${i}" title="Remove vehicle" aria-label="Remove ${esc(v.type||'vehicle')}">&times;</button></div>`}).join('')+`</div>`;
 }
 function render(){
   const el=document.getElementById('days');
@@ -244,28 +296,35 @@ function render(){
     <div class="dh">
       <div>
         <div class="meta">${S.days.length>1?`<button class="grip" data-grip="${d.id}" title="Drag to reorder" aria-label="Reorder day. Drag, or use the up and down arrow keys"><svg width="12" height="18" viewBox="0 0 12 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="3" r="1.6"/><circle cx="9" cy="3" r="1.6"/><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="3" cy="15" r="1.6"/><circle cx="9" cy="15" r="1.6"/></svg></button>`:''}<input class="dl" data-label="${d.id}" aria-label="Day name" value="${esc(d.label||'Day '+(ix+1))}" maxlength="40">
-          ${d.type==='con'?'':`<select data-mode-for="${d.id}" aria-label="Work type">${Object.entries(MODES).map(([k,m])=>`<option value="${k}" ${k===d.mode?'selected':''}>${m.l}</option>`).join('')}</select>`}
           <select data-type-for="${d.id}" aria-label="Day type">${Object.entries(TYPES).map(([k,l])=>`<option value="${k}" ${k===d.type?'selected':''}>${l}</option>`).join('')}</select>
+          ${d.type==='con'?'':`<select data-mode-for="${d.id}" aria-label="Work type">${Object.entries(MODES).map(([k,m])=>`<option value="${k}" ${k===d.mode?'selected':''}>${m.l}</option>`).join('')}</select>`}
         </div>
-        <textarea data-desc="${d.id}" rows="2" aria-label="Work description" placeholder="${d.type==='con'?'Describe what the contractor is doing':'Describe the work for this day'}">${esc(d.desc)}</textarea>
+        <textarea data-desc="${d.id}" rows="2" aria-label="Work description" placeholder="${d.type==='con'?'Describe what the contractor is doing':'Describe the work for this day'}">${esc(d.desc)}</textarea><div class="ptxt" data-pdesc="${d.id}"></div>
       </div>
-      ${d.type==='con'?'':`<div class="dt"><small>Total day</small><strong data-day="${d.id}">0</strong></div>`}
+      ${d.type==='con'?'':`<div class="dt"><small>Total day</small><strong data-day="${d.id}">0</strong><small class="crew" data-crew="${d.id}" title="Crew split, not added to totals">TSW 0 · GSW 0</small></div>`}
     </div>
     ${d.type==='con'?'':`<div class="grid"><table>
-      <thead><tr><th>Work</th><th>TSW</th><th>GSW</th><th>Hrs</th><th>Total</th></tr></thead>
+      <thead><tr><th>Work</th><th>TSW</th><th>TSW hrs</th><th>GSW</th><th>GSW hrs</th><th>Total</th></tr></thead>
       <tbody>${vis(d).map(r=>rowHtml(d,r)).join('')}</tbody>
     </table></div>`}
+    ${vehHtml(d)}
     <div class="df">
-      <span></span>
-      <button class="link del" data-del="${d.id}">Delete day</button>
+      ${d.type==='con'?'<span></span>':`<button class="btn vadd" data-addveh="${d.id}">Add vehicle</button>`}
+      <span><button class="link" data-dup="${d.id}">Duplicate day</button> <button class="link del" data-del="${d.id}">Delete day</button></span>
     </div>
   </article>`).join('')+`<button class="add" id="addDay">Add another day</button>`;
   calc();showNotes();document.querySelectorAll('[data-desc]').forEach(grow);
 }
+function vehTotals(){
+  const t={};
+  S.days.forEach(d=>{if(d.type!=='con')d.vehicles.forEach(v=>{const k=v.type||NOTYPE;t[k]=(t[k]||0)+vrt(v)})});
+  return [...VEHICLES,...Object.keys(t).filter(k=>!VEHICLES.includes(k)&&k!==NOTYPE),NOTYPE].filter(k=>k===NOTYPE?t[k]>0:k in t).map(k=>[k,t[k]]);
+}
 function calc(){
-  let work=0,stand=0;
+  let work=0,stand=0,jt=0,jg=0;
   S.days.forEach(d=>{
     if(d.type==='con')return;
+    d.vehicles.forEach((v,i)=>{const c=document.querySelector(`[data-vl="${d.id}-${i}"]`);if(c)c.textContent=f(vrt(v))});
     let day=0;
     const list=vis(d).map(r=>[r,d.rows[r.k]]);
     list.forEach(([r,v])=>{
@@ -274,9 +333,15 @@ function calc(){
       const c=document.querySelector(`[data-t="${d.id}-${r.k}"]`); if(c)c.textContent=f(t);
     });
     const dc=document.querySelector(`[data-day="${d.id}"]`); if(dc)dc.textContent=f(day);
+    let dtw=0,dgs=0;list.forEach(([,v])=>{dtw+=n(v[0])*n(v[2]);dgs+=n(v[1])*n(v[3])});jt+=dtw;jg+=dgs;
+    const cc=document.querySelector(`[data-crew="${d.id}"]`); if(cc)cc.textContent=`TSW ${f(dtw)} · GSW ${f(dgs)}`;
   });
   const tot=work+stand;
+  const ct=document.getElementById('cTSW'),cg=document.getElementById('cGSW');if(ct){ct.textContent=f(jt);cg.textContent=f(jg)}
   sWork.textContent=f(work);sStand.textContent=f(stand);sTotal.textContent=f(tot);sPlus.textContent=f(tot*1.1);
+  const vt=vehTotals();
+  document.getElementById('vTot').hidden=!vt.length;
+  document.getElementById('vRows').innerHTML=vt.map(([k,h])=>`<div class="row"><span>${esc(k)}</span><b>${f(h)}</b></div>`).join('');
   return {work,stand,tot,plus:tot*1.1};
 }
 function ask(msg,ok){
@@ -296,6 +361,8 @@ const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.class
 document.addEventListener('input',e=>{
   const t=e.target;
   if(t.dataset.k){if(parseFloat(t.value)<0)t.value='';const d=find(t.dataset.d);d.rows[t.dataset.k][t.dataset.i]=t.value;calc();save()}
+  else if(t.dataset.vq){if(parseFloat(t.value)<0)t.value='';find(t.dataset.vq).vehicles[t.dataset.vi].qty=t.value;calc();save()}
+  else if(t.dataset.vh){if(parseFloat(t.value)<0)t.value='';find(t.dataset.vh).vehicles[t.dataset.vi].hrs=t.value;calc();save()}
   else if(t.dataset.label){find(t.dataset.label).label=t.value;save()}
   else if(t.dataset.desc){find(t.dataset.desc).desc=t.value;grow(t);save()}
   else if(t.id==='title'){S.title=t.value;save()}
@@ -304,6 +371,7 @@ document.addEventListener('input',e=>{
   else if(t.id==='idate'){INFO.date=t.value;INFO.manual=!!t.value;saveInfo();setDirty(true)}
 });
 document.addEventListener('change',e=>{
+  if(e.target.dataset.vt){const v=find(e.target.dataset.vt).vehicles[e.target.dataset.vi];const{vt,vi}=e.target.dataset;v.type=e.target.value;render();save();const g=document.querySelector(`[data-vt="${vt}"][data-vi="${vi}"]`);if(g)g.focus();return}
   const mid=e.target.dataset.modeFor;
   if(mid){const d=find(mid);d.mode=e.target.value;if(d.mode==='prep')d.type='non';render();save();return}
   const id=e.target.dataset.typeFor;
@@ -312,21 +380,32 @@ document.addEventListener('change',e=>{
 document.addEventListener('click',e=>{
   const t=e.target, ds=t.dataset;
   if(t.id==='addDay'){S.days.push(blank());render();save()}
+  else if(ds.addveh){const d=find(ds.addveh);d.vehicles.push({type:'',qty:'1',hrs:''});render();save();
+    const a=document.querySelectorAll(`[data-vt="${d.id}"]`);if(a.length)a[a.length-1].focus()}
+  else if(ds.vrm){find(ds.vrm).vehicles.splice(+ds.vi,1);render();save()}
   else if(ds.copy){const d=find(ds.copy);d.rows[ds.key]=[...d.rows.day];render();save()}
+  else if(ds.dup){
+    const i=S.days.findIndex(d=>d.id==ds.dup);if(i<0)return;
+    const c=JSON.parse(JSON.stringify(S.days[i]));c.id=uid++;
+    if(c.label)c.label=(c.label+' (copy)').slice(0,40);
+    S.days.splice(i+1,0,c);render();save();toast('Day duplicated');
+    const el=document.querySelector(`.day[data-id="${c.id}"]`);if(el)el.scrollIntoView({block:'nearest',behavior:'smooth'});
+  }
   else if(ds.del){ask('Delete this day and its hours?','Delete day').then(ok=>{if(!ok)return;S.days=S.days.filter(d=>d.id!=ds.del);if(!S.days.length)S.days.push(blank());render();save()})}
 });
 document.addEventListener('keydown',e=>{
   const t=e.target;
-  if(!t.dataset||!t.dataset.k)return;
+  if(!t.dataset||(!t.dataset.k&&!t.dataset.vh&&!t.dataset.vq))return;
   if(['-','+','e','E'].includes(e.key)){e.preventDefault();return}
   if(e.key==='Enter'){
     e.preventDefault();
-    const all=[...document.querySelectorAll('input[data-k]')],i=all.indexOf(t),nx=all[i+(e.shiftKey?-1:1)];
+    const all=[...document.querySelectorAll('input[data-k],input[data-vq],input[data-vh]')],i=all.indexOf(t),nx=all[i+(e.shiftKey?-1:1)];
     if(nx){nx.focus();nx.select()}else t.blur();
   }
 });
 window.addEventListener('beforeunload',e=>{if(DIRTY){e.preventDefault();e.returnValue=''}});
 function doPrint(tip){
+  printSrc=tip?'pdf button':'print button';
   const old=document.title;
   document.title=document.getElementById('title').value.trim()||'Field service hours';
   const back=()=>{document.title=old;window.removeEventListener('afterprint',back)};
@@ -338,19 +417,23 @@ document.getElementById('infoClear').onclick=()=>{INFO={name:'',date:todayStr(),
 document.getElementById('print').onclick=()=>doPrint(false);
 document.getElementById('pdf').onclick=()=>doPrint(true);
 document.getElementById('reset').onclick=()=>{
-  ask('Clear the job title, notes and every day? Your name and date are kept. This cannot be undone.','Clear all').then(ok=>{if(!ok)return;S={title:'',notes:'',days:[blank()]};document.getElementById('title').value='';render();save()});
+  ask('Clear the job title, notes and every day? Your name and date are kept. This cannot be undone.','Clear all').then(ok=>{if(!ok)return;track('clear all');S={title:'',notes:'',days:[blank()]};document.getElementById('title').value='';render();save()});
 };
 document.getElementById('copy').onclick=()=>{
-  const r=calc();
+  const r=calc();track('copy summary');
   let out=(S.title||'Field service breakdown hours')+'\n\n';
   S.days.forEach((d,i)=>{
     if(d.type==='con'){out+=`${d.label||'Day '+(i+1)} (${TYPES.con})${d.desc?': '+d.desc:''}\n\n`;return}
     const rows=vis(d).map(x=>[x,d.rows[x.k]]);
     out+=`${d.label||'Day '+(i+1)} (${MODES[d.mode].l}, ${TYPES[d.type]})${d.desc?': '+d.desc:''}\n`;
-    rows.forEach(([x,v])=>{out+=`  ${x.l}: ${n(v[0])} TSW + ${n(v[1])} GSW x ${n(v[2])} hrs = ${f(rt(v))}\n`});
-    out+=`  Total day: ${f(rows.reduce((a,[,v])=>a+rt(v),0))}\n\n`;
+    rows.forEach(([x,v])=>{out+=`  ${x.l}: ${n(v[0])} TSW x ${n(v[2])} hrs + ${n(v[1])} GSW x ${n(v[3])} hrs = ${f(rt(v))}\n`});
+    out+=`  Total day: ${f(rows.reduce((a,[,v])=>a+rt(v),0))}\n`;
+    d.vehicles.forEach(v=>{out+=`  ${v.type||NOTYPE}: ${n(v.qty)} x ${n(v.hrs)} hrs = ${f(vrt(v))}\n`});
+    out+='\n';
   });
   out+=`Work hrs: ${f(r.work)}\nStand down hrs: ${f(r.stand)}\nTotal: ${f(r.tot)}\nPlus 10%: ${f(r.plus)}`;
+  const vt=vehTotals();
+  if(vt.length)out+='\n\nVehicle hours:\n'+vt.map(([k,h])=>`  ${k}: ${f(h)}`).join('\n');
   if((S.notes||'').trim())out+=`\n\nNotes:\n${S.notes.trim()}`;
   if(INFO.name||INFO.date)out+=`\n\nPrepared by: ${INFO.name}${INFO.date?'  Date: '+INFO.date.split('-').reverse().join('/'):''}`;
   (navigator.clipboard?navigator.clipboard.writeText(out):Promise.reject()).then(()=>toast('Summary copied'),()=>toast('Copy not available in this browser'));
@@ -364,18 +447,18 @@ document.getElementById('save').onclick=async()=>{
   c.querySelector('#days').innerHTML='';
   c.querySelector('#toast').className='toast';
   c.querySelector('#dirty').hidden=true;
-  c.querySelector('#pdfdata').textContent='';c.querySelector('#titlePrint').textContent='';
+  c.querySelector('#pdfdata').textContent='';c.querySelector('#notesPrint').textContent='';c.querySelector('#titlePrint').textContent='';
   const blob=new Blob(['<!DOCTYPE html>\n'+c.outerHTML],{type:'text/html'});
   if(window.showSaveFilePicker){
     try{
       const h=await window.showSaveFilePicker({suggestedName:name+'.html',types:[{description:'Field service hours job',accept:{'text/html':['.html']}}]});
       const w=await h.createWritable();await w.write(blob);await w.close();
-      setDirty(false);toast('Saved '+h.name);return;
+      setDirty(false);track('save');toast('Saved '+h.name);return;
     }catch(err){if(err&&err.name==='AbortError')return}
   }
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name+'.html';
   document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-  setDirty(false);toast('Saved '+name+'.html');
+  setDirty(false);track('save');toast('Saved '+name+'.html');
 };
 document.getElementById('open').onclick=()=>document.getElementById('file').click();
 const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
@@ -402,7 +485,7 @@ function fromPdfText(t){
 function applyJob(d,name){
   S=fromData(d);
   if(d.info){setInfo(d.info);saveInfo();showInfo()}
-  document.getElementById('title').value=S.title;render();save();setDirty(false);toast('Opened '+name);
+  document.getElementById('title').value=S.title;render();save();setDirty(false);track('open file',{fileType:/\.pdf$/i.test(name)?'pdf':'html'});toast('Opened '+name);
 }
 async function openPdf(fl){
   toast('Reading PDF...');
@@ -413,10 +496,13 @@ async function openPdf(fl){
   }catch(err){toast('Could not read that PDF. It needs an internet connection the first time.')}
 }
 function syncPrint(){
+  S.days.forEach(d=>{const e=document.querySelector(`[data-pdesc="${d.id}"]`);if(e)e.textContent=d.desc||''});
+  document.getElementById('notesPrint').textContent=S.notes||'';
   document.getElementById('titlePrint').textContent=document.getElementById('title').value.trim();
   document.getElementById('pdfdata').textContent='FSHB1START'+b64u(JSON.stringify({title:S.title,notes:S.notes||'',days:S.days,info:INFO}))+'FSHB1END';
 }
 window.addEventListener('beforeprint',syncPrint);
+window.addEventListener('beforeprint',()=>{track(printSrc==='pdf button'?'pdf':'print',{via:printSrc||'browser menu or Ctrl+P'});printSrc=''});
 window.addEventListener('afterprint',()=>{document.getElementById('pdfdata').textContent=''});
 document.getElementById('file').onchange=e=>{
   const fl=e.target.files[0];e.target.value='';if(!fl)return;
@@ -426,8 +512,7 @@ document.getElementById('file').onchange=e=>{
     try{
       let txt=rd.result;
       if(/\.html?$/i.test(fl.name))txt=new DOMParser().parseFromString(txt,'text/html').getElementById('saved-data').textContent;
-      const d=JSON.parse(txt);S=fromData(d);if(d.info){setInfo(d.info);saveInfo();showInfo()}
-      document.getElementById('title').value=S.title;render();save();setDirty(false);toast('Opened '+fl.name);
+      applyJob(JSON.parse(txt),fl.name);
     }catch(err){toast('That file could not be opened. Choose a job saved from this app.')}
   };
   rd.readAsText(fl);
@@ -492,11 +577,58 @@ document.addEventListener('keydown',e=>{
   const g=e.target.dataset&&e.target.dataset.grip;
   if(g&&(e.key==='ArrowUp'||e.key==='ArrowDown')){e.preventDefault();moveDay(g,e.key==='ArrowUp'?-1:1)}
 });
+/* Anonymous usage log. Sends counts and totals only: no names, titles, descriptions or notes.
+   It also sends two random codes (below) so the sheet can count people and link an open to its saves. */
+const TRACK_URL='https://script.google.com/macros/s/AKfycbwbF5ge_1rZsiCEngjSz5dsB8lBGRK9bLZZfrppkqAbxpz48mjWrVHXkxYdp6PsiCNq1w/exec';
+const TKEY='fshb.track';
+/* Random code remembered by this browser so the sheet can count different users. Never linked to a name. */
+const UID=(()=>{try{let u=localStorage.getItem('fshb.uid');if(!u){u='u'+Math.random().toString(36).slice(2,10);localStorage.setItem('fshb.uid',u)}return u}catch(e){return ''}})();
+/* New random code each time the form is opened (not saved anywhere), so an open can be linked to its saves and prints. */
+const SESSION=Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
+function usage(ev,extra){
+  const o={event:ev,session:SESSION,user:UID,clientTime:new Date().toISOString(),savedCopy:EMB?'yes':'no',days:S.days.length,
+    outageDays:0,nonOutageDays:0,contractorDays:0,prepDays:0,dayWorkDays:0,nightWorkDays:0,
+    daysWithDescription:0,hasNotes:(S.notes||'').trim()?'yes':'no',rowsUsingGSW:0,vehicleRows:0};
+  S.days.forEach(d=>{
+    o[{outage:'outageDays',non:'nonOutageDays',con:'contractorDays'}[d.type]]++;
+    if((d.desc||'').trim())o.daysWithDescription++;
+    if(d.type==='con')return;
+    o[{prep:'prepDays',day:'dayWorkDays',night:'nightWorkDays'}[d.mode]||'dayWorkDays']++;
+    vis(d).forEach(r=>{if(n(d.rows[r.k][1])>0)o.rowsUsingGSW++});
+    o.vehicleRows+=d.vehicles.length;
+  });
+  const r=calc();
+  Object.assign(o,{workHrs:+r.work.toFixed(2),standDownHrs:+r.stand.toFixed(2),totalHrs:+r.tot.toFixed(2),plus10Hrs:+r.plus.toFixed(2)});
+  vehTotals().forEach(([k,h])=>{o['veh '+k]=+h.toFixed(2)});
+  return Object.assign(o,extra||{});
+}
+function tq(){try{return JSON.parse(localStorage.getItem(TKEY))||[]}catch(e){return []}}
+function tqSet(q){try{localStorage.setItem(TKEY,JSON.stringify(q.slice(-200)))}catch(e){}}
+let flushing=false;
+async function flushTrack(){
+  if(!TRACK_URL||flushing)return;flushing=true;
+  try{
+    let q=tq();
+    while(q.length){
+      await fetch(TRACK_URL,{method:'POST',mode:'no-cors',keepalive:true,headers:{'Content-Type':'text/plain'},body:JSON.stringify(q[0])});
+      q=tq();q.shift();tqSet(q);
+    }
+  }catch(e){}finally{flushing=false}
+}
+function track(ev,extra){
+  if(!TRACK_URL)return;
+  try{const q=tq();q.push(usage(ev,extra));tqSet(q)}catch(e){}
+  flushTrack();
+}
+window.addEventListener('online',flushTrack);
+let printSrc='';
+
 load();
 if(!INFO_SET)loadInfo();
 showInfo();
 document.getElementById('title').value=S.title||'';
 render();
+track('form opened');
 </script>
 </body>
 </html>
